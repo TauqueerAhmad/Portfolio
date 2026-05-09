@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: #6C63FF;
+    --accent-glow: rgba(108, 99, 255, 0.3);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white dark:bg-[#0D0D14] text-gray-900 dark:text-gray-100 transition-colors duration-300;
+    cursor: none;
+  }
+
+  * {
+    @apply selection:bg-accent/30 selection:text-accent-dark;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-100 dark:bg-gray-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-accent/50 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-accent; }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-24;
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-sm font-mono text-accent bg-accent/10 px-4 py-1.5 rounded-full mb-4;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold tracking-tight mb-4;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent via-purple-500 to-pink-500 bg-clip-text text-transparent;
+  }
+
+  .card {
+    @apply bg-gray-50 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-800 rounded-2xl
+           transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-xl font-medium
+           hover:bg-accent-dark active:scale-95 transition-all duration-200 shadow-lg shadow-accent/25;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-accent text-accent rounded-xl font-medium
+           hover:bg-accent hover:text-white active:scale-95 transition-all duration-200;
+  }
+
+  /* Cursor */
+  .cursor-dot {
+    @apply fixed w-4 h-4 bg-accent rounded-full pointer-events-none z-[9999] transition-transform duration-100;
+    transform: translate(-50%, -50%);
+  }
+
+  .cursor-ring {
+    @apply fixed w-10 h-10 border-2 border-accent/50 rounded-full pointer-events-none z-[9998] transition-all duration-300;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    @apply fixed top-0 left-0 h-0.5 bg-gradient-to-r from-accent via-purple-500 to-pink-500 z-[9997];
+    transition: width 0.1s linear;
+  }
+
+  /* Glow blob background */
+  .glow-blob {
+    @apply absolute rounded-full blur-3xl opacity-20 dark:opacity-10 pointer-events-none;
+    animation: float 8s ease-in-out infinite;
+  }
+}
+
+/* Typewriter cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  background: var(--accent);
+  animation: blink 1s infinite;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Noise texture overlay for hero */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Timeline */
+.timeline-line {
+  @apply absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-accent/50 to-transparent;
+}
+
+/* Skill bar */
+.skill-bar-fill {
+  @apply h-full bg-gradient-to-r from-accent to-purple-500 rounded-full;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
